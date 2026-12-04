@@ -1,0 +1,35 @@
+
+{
+  "tasks": [
+    {
+      "id": 1,
+      "title": "Dokončiť Angular projekt",
+      "description": "Vytvoriť aplikáciu TaskManager.",
+      "category": "Škola",
+      "status": "Prebieha",
+      "priority": "Vysoká",
+      "dueDate": "2026-12-15",
+      "createdAt": "2026-12-04"
+    },
+    {
+      "id": 2,
+      "title": "Učiť sa angličtinu",
+      "description": "Precvičiť si anglickú gramatiku.",
+      "category": "Osobné",
+      "status": "Čaká",
+      "priority": "Stredná",
+      "dueDate": "2026-12-10",
+      "createdAt": "2026-12-04"
+    },
+    {
+      "id": 3,
+      "title": "Odovzdať zadanie",
+      "description": "Dokončiť školské zadanie.",
+      "category": "Škola",
+      "status": "Hotová",
+      "priority": "Vysoká",
+      "dueDate": "2026-12-03",
+      "createdAt": "2026-12-01"
+    }
+  ]
+}
