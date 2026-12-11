@@ -38,6 +38,41 @@
   background: rgba(129, 140, 248, 0.16);
   border-color: #a78bfa;
 }
+:host {
+  font-family: 'DM Sans', sans-serif;
+}
+
+.pastel-dots {
+  position: fixed;
+  left: 18px;
+  top: 45%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.pastel-dots span {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  display: block;
+}
+
+.pastel-dots span:nth-child(1) { background: #efa2c4; }
+.pastel-dots span:nth-child(2) { background: #f3ad9c; }
+.pastel-dots span:nth-child(3) { background: #f4d681; }
+.pastel-dots span:nth-child(4) { background: #b6df91; }
+.pastel-dots span:nth-child(5) { background: #8bcbd0; }
+.pastel-dots span:nth-child(6) { background: #d5afe2; }
+
+@media (max-width: 700px) {
+  .pastel-dots {
+    display: none;
+  }
+}
 
 @media (hover: hover) and (pointer: fine) {
   .app-layout,

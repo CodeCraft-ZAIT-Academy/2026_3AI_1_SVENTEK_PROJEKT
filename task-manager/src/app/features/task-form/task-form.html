@@ -1,1 +1,183 @@
-<p>task-form works!</p>
+<div class="form-page">
+
+  <section class="form-header">
+    <div>
+      <span class="section-label">TASKMANAGER / ÚLOHY</span>
+
+      <h1>{{ editMode ? 'Upraviť úlohu' : 'Nová úloha' }}</h1>
+
+      <p>
+        {{ editMode
+          ? 'Uprav informácie o svojej úlohe.'
+          : 'Naplánuj si ďalší cieľ a maj svoje povinnosti pod kontrolou.'
+        }}
+      </p>
+    </div>
+
+    <button class="back-button" type="button" (click)="cancel()">
+      ← Späť na úlohy
+    </button>
+  </section>
+
+  @if (loading) {
+    <div class="message-box">
+      Načítavam úlohu...
+    </div>
+  } @else if (errorMessage) {
+    <div class="message-box error-message">
+      {{ errorMessage }}
+    </div>
+  } @else {
+
+    <div class="form-layout">
+
+      <section class="form-card">
+
+        <div class="card-heading">
+          <span class="section-label">INFORMÁCIE</span>
+          <h2>Detaily úlohy</h2>
+          <p>Vyplň základné informácie o úlohe.</p>
+        </div>
+
+        <form #taskForm="ngForm" (ngSubmit)="onSubmit()">
+
+          <div class="form-group">
+            <label for="title">Názov úlohy</label>
+
+            <input
+              id="title"
+              type="text"
+              name="title"
+              [(ngModel)]="task.title"
+              #title="ngModel"
+              placeholder="Napríklad: Dokončiť projekt"
+              required
+              minlength="3"
+              maxlength="60"
+            />
+
+            @if (title.invalid && title.touched) {
+              <span class="error-text">
+                Názov musí obsahovať aspoň 3 znaky.
+              </span>
+            }
+          </div>
+
+          <div class="form-group">
+            <label for="description">Popis úlohy</label>
+
+            <textarea
+              id="description"
+              name="description"
+              [(ngModel)]="task.description"
+              #description="ngModel"
+              placeholder="Napíš, čo potrebuješ dokončiť..."
+              required
+              minlength="10"
+              rows="5"
+            ></textarea>
+
+            @if (description.invalid && description.touched) {
+              <span class="error-text">
+                Popis musí obsahovať aspoň 10 znakov.
+              </span>
+            }
+          </div>
+
+          <div class="form-row">
+
+            <div class="form-group">
+              <label for="category">Kategória</label>
+
+              <select
+                id="category"
+                name="category"
+                [(ngModel)]="task.category"
+                required
+              >
+                <option value="Škola">Škola</option>
+                <option value="Práca">Práca</option>
+                <option value="Osobné">Osobné</option>
+                <option value="Iné">Iné</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="dueDate">Termín dokončenia</label>
+
+              <input
+                id="dueDate"
+                type="date"
+                name="dueDate"
+                [(ngModel)]="task.dueDate"
+                #dueDate="ngModel"
+                required
+              />
+
+              @if (dueDate.invalid && dueDate.touched) {
+                <span class="error-text">
+                  Vyber termín dokončenia.
+                </span>
+              }
+            </div>
+
+          </div>
+
+          <div class="form-row">
+
+            <div class="form-group">
+              <label for="status">Stav úlohy</label>
+
+              <select
+                id="status"
+                name="status"
+                [(ngModel)]="task.status"
+              >
+                @for (status of statuses; track status) {
+                  <option [value]="status">{{ status }}</option>
+                }
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="priority">Priorita</label>
+
+              <select
+                id="priority"
+                name="priority"
+                [(ngModel)]="task.priority"
+              >
+                @for (priority of priorities; track priority) {
+                  <option [value]="priority">{{ priority }}</option>
+                }
+              </select>
+            </div>
+
+          </div>
+
+          <div class="form-actions">
+            <button
+              type="button"
+              class="cancel-button"
+              (click)="cancel()"
+            >
+              Zrušiť
+            </button>
+
+            <button
+              type="submit"
+              class="save-button"
+              [disabled]="taskForm.invalid"
+            >
+              {{ editMode ? 'Uložiť zmeny' : 'Vytvoriť úlohu' }}
+              <span>→</span>
+            </button>
+          </div>
+
+        </form>
+      </section>
+
+    </div>
+  }
+
+</div>

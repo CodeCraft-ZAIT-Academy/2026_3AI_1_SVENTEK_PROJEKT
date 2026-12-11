@@ -1,1 +1,190 @@
-<p>tasks works!</p>
+
+<div class="tasks-page">
+
+  <section class="page-header">
+    <div>
+      <span class="section-label">TVOJ PREHĽAD</span>
+      <h1>Moje úlohy</h1>
+      <p>Všetky tvoje povinnosti a ciele na jednom mieste.</p>
+    </div>
+
+    <a routerLink="/tasks/new" class="add-task-button">
+      <span>＋</span> Pridať úlohu
+    </a>
+  </section>
+
+  <div class="tasks-summary">
+    <span>Spolu máš</span>
+    <strong>{{ tasks().length }}</strong>
+    <span>{{ tasks().length === 1 ? 'úlohu' : 'úloh' }}</span>
+  </div>
+
+  <section class="filters">
+    <div class="search-box">
+      <span>⌕</span>
+      <input
+        type="text"
+        placeholder="Vyhľadať úlohu..."
+        [value]="searchTerm()"
+        (input)="onSearch($event)"
+      />
+    </div>
+
+    <div class="custom-status-filter">
+
+    <button
+        type="button"
+        class="status-select"
+        (click)="statusDropdownOpen.set(!statusDropdownOpen())"
+    >
+        {{ statusFilter() === 'Všetky' ? 'Všetky stavy' : statusFilter() }}
+        <span>⌄</span>
+    </button>
+
+    @if (statusDropdownOpen()) {
+        <div class="status-options">
+
+        @for (status of statuses; track status) {
+            <button
+            type="button"
+            class="status-option"
+            (click)="selectStatus(status)"
+            >
+            @if (status !== 'Všetky') {
+                <span
+                class="status-dot"
+                [class.dot-waiting]="status === 'Čaká'"
+                [class.dot-progress]="status === 'Prebieha'"
+                [class.dot-done]="status === 'Hotová'"
+                ></span>
+            }
+
+            {{ status === 'Všetky' ? 'Všetky stavy' : status }}
+            </button>
+        }
+
+        </div>
+    }
+
+    </div>
+
+    <div class="custom-status-filter">
+
+    <button
+        type="button"
+        class="status-select"
+        (click)="priorityDropdownOpen.set(!priorityDropdownOpen())"
+    >
+        {{ priorityFilter() === 'Všetky' ? 'Všetky priority' : priorityFilter() }}
+        <span>⌄</span>
+    </button>
+
+    @if (priorityDropdownOpen()) {
+        <div class="status-options">
+
+        @for (priority of priorities; track priority) {
+            <button
+            type="button"
+            class="status-option"
+            (click)="selectPriority(priority)"
+            >
+            @if (priority !== 'Všetky') {
+                <span
+                class="status-dot"
+                [class.dot-low]="priority === 'Nízka'"
+                [class.dot-medium]="priority === 'Stredná'"
+                [class.dot-high]="priority === 'Vysoká'"
+                ></span>
+            }
+
+            {{ priority === 'Všetky' ? 'Všetky priority' : priority }}
+            </button>
+        }
+
+        </div>
+    }
+
+    </div>
+
+    <button class="clear-filters" (click)="clearFilters()">
+      Vymazať filtre
+    </button>
+  </section>
+
+  <section class="tasks-list-section">
+
+    @if (tasks().length === 0) {
+
+      <div class="empty-state">
+        <span class="empty-icon">✿</span>
+        <h2>Zatiaľ tu nemáš žiadne úlohy</h2>
+        <p>Vytvor si svoju prvú úlohu a začni plánovať.</p>
+        <a routerLink="/tasks/new">Vytvoriť prvú úlohu</a>
+      </div>
+
+    } @else if (filteredTasks().length === 0) {
+
+      <div class="empty-state">
+        <span class="empty-icon">⌕</span>
+        <h2>Nenašli sa žiadne úlohy</h2>
+        <p>Skús zmeniť vyhľadávanie alebo vybrané filtre.</p>
+        <button class="clear-filters" (click)="clearFilters()">
+          Zrušiť filtre
+        </button>
+      </div>
+
+    } @else {
+
+      <div class="tasks-grid">
+
+        @for (task of filteredTasks(); track task.id) {
+
+          <article class="task-card">
+
+            <div class="task-card-top">
+              <span class="task-category">{{ task.category }}</span>
+
+              <span
+                class="task-priority"
+                [class.priority-low]="task.priority === 'Nízka'"
+                [class.priority-medium]="task.priority === 'Stredná'"
+                [class.priority-high]="task.priority === 'Vysoká'"
+              >
+                {{ task.priority }}
+              </span>
+            </div>
+
+            <h2>{{ task.title }}</h2>
+            <p class="task-description">{{ task.description }}</p>
+
+            <div class="task-card-bottom">
+              <div>
+                <span class="due-label">Termín dokončenia</span>
+                <strong>{{ task.dueDate }}</strong>
+              </div>
+
+              <span
+                class="task-status"
+                [class.status-waiting]="task.status === 'Čaká'"
+                [class.status-progress]="task.status === 'Prebieha'"
+                [class.status-done]="task.status === 'Hotová'"
+              >
+                {{ task.status }}
+              </span>
+            </div>
+
+            <a [routerLink]="['/tasks', task.id]" class="detail-link">
+              Zobraziť detail →
+            </a>
+
+          </article>
+
+        }
+
+      </div>
+
+    }
+
+  </section>
+
+</div>

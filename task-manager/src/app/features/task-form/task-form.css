@@ -1,0 +1,388 @@
+.form-page {
+  max-width: 1250px;
+  margin: 0 auto;
+  padding: 45px 35px 70px;
+  color: #514b55;
+}
+
+.form-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 25px;
+  margin-bottom: 35px;
+}
+
+.section-label {
+  display: block;
+  margin-bottom: 12px;
+  color: #b59bb9;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.form-header h1 {
+  margin: 0;
+  color: #514957;
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: -1px;
+}
+
+.form-header p {
+  margin: 10px 0 0;
+  color: #99919b;
+  font-size: 14px;
+}
+
+.back-button {
+  padding: 12px 17px;
+  border: 1px solid #eee8ed;
+  border-radius: 10px;
+  background: #fffdfb;
+  color: #817887;
+  font-family: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.back-button:hover {
+  background: #f7f1f7;
+  border-color: #dfcfe1;
+}
+
+.form-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(280px, 0.9fr);
+  align-items: start;
+  gap: 25px;
+}
+
+.form-card,
+.preview-card {
+  padding: 30px;
+  border: 1px solid #eee9ed;
+  border-radius: 18px;
+  background: #fffdfb;
+  box-shadow: 0 8px 30px rgba(100, 80, 100, 0.035);
+}
+
+.card-heading {
+  margin-bottom: 28px;
+}
+
+.card-heading h2,
+.preview-card h2 {
+  margin: 0;
+  color: #554d59;
+  font-size: 20px;
+  font-weight: 650;
+}
+
+.card-heading p,
+.preview-description {
+  margin: 8px 0 0;
+  color: #a19aa3;
+  font-size: 12px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-bottom: 21px;
+}
+
+.form-group label {
+  color: #69616e;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px 14px;
+  border: 1px solid #eee8ed;
+  border-radius: 9px;
+  outline: none;
+  background: #fff;
+  color: #625a67;
+  font-family: inherit;
+  font-size: 13px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+  border-color: #c9b2ce;
+  box-shadow: 0 0 0 3px rgba(201, 178, 206, 0.13);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: #bcb5bd;
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 110px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.error-text {
+  color: #cf8297;
+  font-size: 11px;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 30px;
+  padding-top: 23px;
+  border-top: 1px solid #f0ebef;
+}
+
+.cancel-button,
+.save-button {
+  padding: 13px 19px;
+  border-radius: 9px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.cancel-button {
+  border: 1px solid #eee8ed;
+  background: white;
+  color: #817987;
+}
+
+.cancel-button:hover {
+  background: #f8f4f7;
+}
+
+.save-button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: none;
+  background: #bba5c1;
+  color: white;
+}
+
+.save-button:hover:not(:disabled) {
+  background: #a88eb0;
+  transform: translateY(-1px);
+}
+
+.save-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.preview-card {
+  position: sticky;
+  top: 25px;
+}
+
+.preview-task {
+  margin-top: 24px;
+  padding: 20px;
+  border: 1px solid #eee8ed;
+  border-radius: 13px;
+  background: #fff;
+}
+
+.preview-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.preview-category {
+  padding: 6px 9px;
+  border-radius: 6px;
+  background: #f3edf5;
+  color: #9c83a5;
+  font-size: 10px;
+}
+
+.preview-priority {
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.priority-low {
+  color: #91b77c;
+}
+
+.priority-medium {
+  color: #c6a45e;
+}
+
+.priority-high {
+  color: #d78da5;
+}
+
+.preview-task h3 {
+  margin: 22px 0 9px;
+  color: #5b5360;
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+
+.preview-task > p {
+  min-height: 38px;
+  margin: 0;
+  color: #a29aa4;
+  font-size: 11px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.preview-bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 22px;
+  padding-top: 15px;
+  border-top: 1px solid #f1edf0;
+  font-size: 10px;
+}
+
+.preview-bottom span {
+  color: #a59da7;
+}
+
+.preview-bottom strong {
+  color: #79717e;
+  font-weight: 600;
+}
+
+.preview-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 18px;
+  padding: 7px 10px;
+  border-radius: 20px;
+  font-size: 10px;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.status-waiting {
+  background: #f9edf2;
+  color: #d88eaa;
+}
+
+.status-progress {
+  background: #fff3eb;
+  color: #d69a7f;
+}
+
+.status-done {
+  background: #edf5e9;
+  color: #8eae7d;
+}
+
+.preview-note {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin-top: 22px;
+  padding: 15px;
+  border-radius: 11px;
+  background: #f7f2f7;
+}
+
+.preview-note span {
+  color: #b69abe;
+  font-size: 17px;
+}
+
+.preview-note p {
+  margin: 0;
+  color: #94879a;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.message-box {
+  padding: 25px;
+  border: 1px solid #eee8ed;
+  border-radius: 12px;
+  background: #fffdfb;
+  color: #827987;
+  font-size: 13px;
+}
+
+.error-message {
+  color: #c77f92;
+  background: #fff8fa;
+}
+
+@media (max-width: 850px) {
+  .form-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .preview-card {
+    position: static;
+  }
+}
+
+@media (max-width: 600px) {
+  .form-page {
+    padding: 30px 18px 50px;
+  }
+
+  .form-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .form-header h1 {
+    font-size: 28px;
+  }
+
+  .form-card,
+  .preview-card {
+    padding: 21px;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .form-actions {
+    flex-direction: column-reverse;
+  }
+
+  .cancel-button,
+  .save-button {
+    justify-content: center;
+    width: 100%;
+  }
+}

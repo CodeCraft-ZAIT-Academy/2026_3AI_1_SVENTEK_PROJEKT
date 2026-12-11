@@ -289,6 +289,19 @@
   background: #9d83a5;
   transform: translateY(-2px);
 }
+.task-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.task-status::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
 
 @keyframes fadeUp {
   from {
