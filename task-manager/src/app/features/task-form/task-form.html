@@ -30,7 +30,6 @@
   } @else {
 
     <div class="form-layout">
-
       <section class="form-card">
 
         <div class="card-heading">
@@ -87,19 +86,48 @@
           <div class="form-row">
 
             <div class="form-group">
-              <label for="category">Kategória</label>
+              <label>Kategória</label>
 
-              <select
-                id="category"
-                name="category"
-                [(ngModel)]="task.category"
-                required
-              >
-                <option value="Škola">Škola</option>
-                <option value="Práca">Práca</option>
-                <option value="Osobné">Osobné</option>
-                <option value="Iné">Iné</option>
-              </select>
+              <div class="custom-select">
+                <button
+                  type="button"
+                  class="select-trigger"
+                  (click)="categoryDropdownOpen = !categoryDropdownOpen; statusDropdownOpen = false; priorityDropdownOpen = false"
+                >
+                  <span class="selected-option">
+                    <span
+                      class="option-dot"
+                      [class.dot-school]="task.category === 'Škola'"
+                      [class.dot-work]="task.category === 'Práca'"
+                      [class.dot-personal]="task.category === 'Osobné'"
+                      [class.dot-other]="task.category === 'Iné'"
+                    ></span>
+                    {{ task.category }}
+                  </span>
+                  <span class="select-arrow">⌄</span>
+                </button>
+
+                @if (categoryDropdownOpen) {
+                  <div class="select-options">
+                    @for (category of categories; track category) {
+                      <button
+                        type="button"
+                        class="select-option"
+                        (click)="task.category = category; categoryDropdownOpen = false"
+                      >
+                        <span
+                          class="option-dot"
+                          [class.dot-school]="category === 'Škola'"
+                          [class.dot-work]="category === 'Práca'"
+                          [class.dot-personal]="category === 'Osobné'"
+                          [class.dot-other]="category === 'Iné'"
+                        ></span>
+                        {{ category }}
+                      </button>
+                    }
+                  </div>
+                }
+              </div>
             </div>
 
             <div class="form-group">
@@ -124,33 +152,90 @@
           </div>
 
           <div class="form-row">
-
             <div class="form-group">
-              <label for="status">Stav úlohy</label>
+              <label>Stav úlohy</label>
 
-              <select
-                id="status"
-                name="status"
-                [(ngModel)]="task.status"
-              >
-                @for (status of statuses; track status) {
-                  <option [value]="status">{{ status }}</option>
+              <div class="custom-select">
+                <button
+                  type="button"
+                  class="select-trigger"
+                  (click)="statusDropdownOpen = !statusDropdownOpen; categoryDropdownOpen = false; priorityDropdownOpen = false"
+                >
+                  <span class="selected-option">
+                    <span
+                      class="option-dot"
+                      [class.dot-waiting]="task.status === 'Čaká'"
+                      [class.dot-progress]="task.status === 'Prebieha'"
+                      [class.dot-done]="task.status === 'Hotová'"
+                    ></span>
+                    {{ task.status }}
+                  </span>
+                  <span class="select-arrow">⌄</span>
+                </button>
+
+                @if (statusDropdownOpen) {
+                  <div class="select-options">
+                    @for (status of statuses; track status) {
+                      <button
+                        type="button"
+                        class="select-option"
+                        (click)="task.status = status; statusDropdownOpen = false"
+                      >
+                        <span
+                          class="option-dot"
+                          [class.dot-waiting]="status === 'Čaká'"
+                          [class.dot-progress]="status === 'Prebieha'"
+                          [class.dot-done]="status === 'Hotová'"
+                        ></span>
+                        {{ status }}
+                      </button>
+                    }
+                  </div>
                 }
-              </select>
+              </div>
             </div>
 
             <div class="form-group">
-              <label for="priority">Priorita</label>
+              <label>Priorita</label>
 
-              <select
-                id="priority"
-                name="priority"
-                [(ngModel)]="task.priority"
-              >
-                @for (priority of priorities; track priority) {
-                  <option [value]="priority">{{ priority }}</option>
+              <div class="custom-select">
+                <button
+                  type="button"
+                  class="select-trigger"
+                  (click)="priorityDropdownOpen = !priorityDropdownOpen; categoryDropdownOpen = false; statusDropdownOpen = false"
+                >
+                  <span class="selected-option">
+                    <span
+                      class="option-dot"
+                      [class.dot-low]="task.priority === 'Nízka'"
+                      [class.dot-medium]="task.priority === 'Stredná'"
+                      [class.dot-high]="task.priority === 'Vysoká'"
+                    ></span>
+                    {{ task.priority }}
+                  </span>
+                  <span class="select-arrow">⌄</span>
+                </button>
+
+                @if (priorityDropdownOpen) {
+                  <div class="select-options">
+                    @for (priority of priorities; track priority) {
+                      <button
+                        type="button"
+                        class="select-option"
+                        (click)="task.priority = priority; priorityDropdownOpen = false"
+                      >
+                        <span
+                          class="option-dot"
+                          [class.dot-low]="priority === 'Nízka'"
+                          [class.dot-medium]="priority === 'Stredná'"
+                          [class.dot-high]="priority === 'Vysoká'"
+                        ></span>
+                        {{ priority }}
+                      </button>
+                    }
+                  </div>
                 }
-              </select>
+              </div>
             </div>
 
           </div>
@@ -176,8 +261,6 @@
 
         </form>
       </section>
-
     </div>
   }
-
 </div>

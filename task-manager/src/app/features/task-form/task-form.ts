@@ -2,7 +2,6 @@
 import { Component, OnInit, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
-
 import { Task } from '../../core/services/task';
 
 import {
@@ -29,6 +28,8 @@ export class TaskForm implements OnInit {
   loading = false;
   errorMessage = '';
 
+  categories = ['Škola', 'Práca', 'Osobné', 'Iné'];
+
   statuses: TaskStatus[] = [
     'Čaká',
     'Prebieha',
@@ -40,6 +41,10 @@ export class TaskForm implements OnInit {
     'Stredná',
     'Vysoká'
   ];
+
+  categoryDropdownOpen = false;
+  statusDropdownOpen = false;
+  priorityDropdownOpen = false;
 
   task: Omit<TaskModel, 'id'> = {
     title: '',
@@ -74,19 +79,31 @@ export class TaskForm implements OnInit {
     }
   }
 
-  onSubmit(): void {
-    this.errorMessage = '';
-
-    if (this.editMode && this.taskId !== null) {
-      this.taskService.updateTask(this.taskId, this.task);
-    } else {
-      this.taskService.addTask(this.task);
-    }
-
+  cancel(): void {
     this.router.navigate(['/tasks']);
   }
 
-  cancel(): void {
-    this.router.navigate(['/tasks']);
+  onSubmit(): void {
+  this.errorMessage = '';
+
+  if (this.editMode && this.taskId !== null) {
+    this.taskService.updateTask(this.taskId, this.task).subscribe({
+      next: () => {
+        this.router.navigate(['/tasks']);
+      },
+      error: () => {
+        this.errorMessage = 'Úlohu sa nepodarilo upraviť. Skús to znova.';
+      }
+    });
+  } else {
+    this.taskService.addTask(this.task).subscribe({
+      next: () => {
+        this.router.navigate(['/tasks']);
+      },
+      error: () => {
+        this.errorMessage = 'Úlohu sa nepodarilo uložiť. Skús to znova.';
+      }
+    });
+    }
   }
 }

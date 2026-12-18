@@ -1,4 +1,3 @@
-
 <div class="tasks-page">
 
   <section class="page-header">
@@ -20,6 +19,7 @@
   </div>
 
   <section class="filters">
+
     <div class="search-box">
       <span>⌕</span>
       <input
@@ -32,83 +32,88 @@
 
     <div class="custom-status-filter">
 
-    <button
+      <button
         type="button"
         class="status-select"
         (click)="statusDropdownOpen.set(!statusDropdownOpen())"
-    >
+      >
         {{ statusFilter() === 'Všetky' ? 'Všetky stavy' : statusFilter() }}
         <span>⌄</span>
-    </button>
+      </button>
 
-    @if (statusDropdownOpen()) {
+      @if (statusDropdownOpen()) {
         <div class="status-options">
 
-        @for (status of statuses; track status) {
+          @for (status of statuses; track status) {
             <button
-            type="button"
-            class="status-option"
-            (click)="selectStatus(status)"
+              type="button"
+              class="status-option"
+              (click)="selectStatus(status)"
             >
-            @if (status !== 'Všetky') {
+              @if (status !== 'Všetky') {
                 <span
-                class="status-dot"
-                [class.dot-waiting]="status === 'Čaká'"
-                [class.dot-progress]="status === 'Prebieha'"
-                [class.dot-done]="status === 'Hotová'"
+                  class="status-dot"
+                  [class.dot-waiting]="status === 'Čaká'"
+                  [class.dot-progress]="status === 'Prebieha'"
+                  [class.dot-done]="status === 'Hotová'"
                 ></span>
-            }
+              }
 
-            {{ status === 'Všetky' ? 'Všetky stavy' : status }}
+              {{ status === 'Všetky' ? 'Všetky stavy' : status }}
             </button>
-        }
+          }
 
         </div>
-    }
+      }
 
     </div>
 
     <div class="custom-status-filter">
 
-    <button
+      <button
         type="button"
         class="status-select"
         (click)="priorityDropdownOpen.set(!priorityDropdownOpen())"
-    >
+      >
         {{ priorityFilter() === 'Všetky' ? 'Všetky priority' : priorityFilter() }}
         <span>⌄</span>
-    </button>
+      </button>
 
-    @if (priorityDropdownOpen()) {
+      @if (priorityDropdownOpen()) {
         <div class="status-options">
 
-        @for (priority of priorities; track priority) {
+          @for (priority of priorities; track priority) {
             <button
-            type="button"
-            class="status-option"
-            (click)="selectPriority(priority)"
+              type="button"
+              class="status-option"
+              (click)="selectPriority(priority)"
             >
-            @if (priority !== 'Všetky') {
+              @if (priority !== 'Všetky') {
                 <span
-                class="status-dot"
-                [class.dot-low]="priority === 'Nízka'"
-                [class.dot-medium]="priority === 'Stredná'"
-                [class.dot-high]="priority === 'Vysoká'"
+                  class="status-dot"
+                  [class.dot-low]="priority === 'Nízka'"
+                  [class.dot-medium]="priority === 'Stredná'"
+                  [class.dot-high]="priority === 'Vysoká'"
                 ></span>
-            }
+              }
 
-            {{ priority === 'Všetky' ? 'Všetky priority' : priority }}
+              {{ priority === 'Všetky' ? 'Všetky priority' : priority }}
             </button>
-        }
+          }
 
         </div>
-    }
+      }
 
     </div>
 
-    <button class="clear-filters" (click)="clearFilters()">
+    <button
+      type="button"
+      class="clear-filters"
+      (click)="clearFilters()"
+    >
       Vymazať filtre
     </button>
+
   </section>
 
   <section class="tasks-list-section">
@@ -122,17 +127,6 @@
         <a routerLink="/tasks/new">Vytvoriť prvú úlohu</a>
       </div>
 
-    } @else if (filteredTasks().length === 0) {
-
-      <div class="empty-state">
-        <span class="empty-icon">⌕</span>
-        <h2>Nenašli sa žiadne úlohy</h2>
-        <p>Skús zmeniť vyhľadávanie alebo vybrané filtre.</p>
-        <button class="clear-filters" (click)="clearFilters()">
-          Zrušiť filtre
-        </button>
-      </div>
-
     } @else {
 
       <div class="tasks-grid">
@@ -142,7 +136,10 @@
           <article class="task-card">
 
             <div class="task-card-top">
-              <span class="task-category">{{ task.category }}</span>
+
+              <span class="task-category">
+                {{ task.category }}
+              </span>
 
               <span
                 class="task-priority"
@@ -152,12 +149,17 @@
               >
                 {{ task.priority }}
               </span>
+
             </div>
 
             <h2>{{ task.title }}</h2>
-            <p class="task-description">{{ task.description }}</p>
+
+            <p class="task-description">
+              {{ task.description }}
+            </p>
 
             <div class="task-card-bottom">
+
               <div>
                 <span class="due-label">Termín dokončenia</span>
                 <strong>{{ task.dueDate }}</strong>
@@ -171,13 +173,33 @@
               >
                 {{ task.status }}
               </span>
+
             </div>
 
-            <a [routerLink]="['/tasks', task.id]" class="detail-link">
+            <a
+              [routerLink]="['/tasks', task.id]"
+              class="detail-link"
+            >
               Zobraziť detail →
             </a>
 
           </article>
+
+        } @empty {
+
+          <div class="empty-state">
+            <span class="empty-icon">⌕</span>
+            <h2>Nenašli sa žiadne úlohy</h2>
+            <p>Skús zmeniť vyhľadávanie alebo vybrané filtre.</p>
+
+            <button
+              type="button"
+              class="clear-filters"
+              (click)="clearFilters()"
+            >
+              Zrušiť filtre
+            </button>
+          </div>
 
         }
 

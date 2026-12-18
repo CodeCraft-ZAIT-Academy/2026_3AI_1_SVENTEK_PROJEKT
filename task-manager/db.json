@@ -1,8 +1,7 @@
-
 {
   "tasks": [
     {
-      "id": 1,
+      "id": "1",
       "title": "Dokončiť Angular projekt",
       "description": "Vytvoriť aplikáciu TaskManager.",
       "category": "Škola",
@@ -12,7 +11,7 @@
       "createdAt": "2026-12-04"
     },
     {
-      "id": 2,
+      "id": "2",
       "title": "Učiť sa angličtinu",
       "description": "Precvičiť si anglickú gramatiku.",
       "category": "Osobné",
@@ -22,7 +21,7 @@
       "createdAt": "2026-12-04"
     },
     {
-      "id": 3,
+      "id": "3",
       "title": "Odovzdať zadanie",
       "description": "Dokončiť školské zadanie.",
       "category": "Škola",
@@ -30,6 +29,17 @@
       "priority": "Vysoká",
       "dueDate": "2026-12-03",
       "createdAt": "2026-12-01"
+    },
+    {
+      "title": "fewfwef",
+      "description": "wefweewfew",
+      "category": "Škola",
+      "status": "Čaká",
+      "priority": "Stredná",
+      "dueDate": "2027-06-07",
+      "createdAt": "2026-12-18",
+      "id": "W8LP58E4844"
     }
-  ]
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }

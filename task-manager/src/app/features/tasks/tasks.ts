@@ -1,4 +1,3 @@
-
 import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
@@ -70,9 +69,7 @@ export class Tasks implements OnInit {
       .sort((a, b) => a.dueDate.localeCompare(b.dueDate));
   });
 
-  ngOnInit(): void {
-    this.taskService.loadTasks();
-  }
+
 
   onSearch(event: Event): void {
     const value = (event.target as HTMLInputElement).value;
@@ -96,5 +93,9 @@ export class Tasks implements OnInit {
 
     this.statusDropdownOpen.set(false);
     this.priorityDropdownOpen.set(false);
+  }
+
+    ngOnInit(): void {
+    this.taskService.loadTasks();
   }
 }

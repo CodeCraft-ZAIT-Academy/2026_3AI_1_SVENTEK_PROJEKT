@@ -1,1 +1,101 @@
-<p>task-detail works!</p>
+<div class="detail-page">
+
+  <section class="detail-header">
+    <div>
+      <span class="section-label">TASKMANAGER / DETAIL ÚLOHY</span>
+      <h1>Detail úlohy</h1>
+      <p>Všetky informácie o tvojej úlohe na jednom mieste.</p>
+    </div>
+
+    <a routerLink="/tasks" class="back-button">
+      ← Späť na úlohy
+    </a>
+  </section>
+
+  @if (loading) {
+    <div class="message-box">
+      Načítavam úlohu...
+    </div>
+  } @else if (errorMessage) {
+    <div class="message-box error-message">
+      {{ errorMessage }}
+      <a routerLink="/tasks">Späť na zoznam úloh</a>
+    </div>
+  } @else if (task) {
+
+    <section class="detail-card">
+
+      <div class="detail-top">
+        <span class="section-label">INFORMÁCIE O ÚLOHE</span>
+
+        <span
+          class="task-status"
+          [class.status-waiting]="task.status === 'Čaká'"
+          [class.status-progress]="task.status === 'Prebieha'"
+          [class.status-done]="task.status === 'Hotová'"
+        >
+          {{ task.status }}
+        </span>
+      </div>
+
+      <div class="task-heading">
+        <span class="task-category">{{ task.category }}</span>
+        <h2>{{ task.title }}</h2>
+        <p>{{ task.description }}</p>
+      </div>
+
+      <div class="detail-divider"></div>
+
+      <div class="detail-grid">
+
+        <div class="detail-item">
+          <span class="detail-label">Priorita</span>
+
+          <span
+            class="task-priority"
+            [class.priority-low]="task.priority === 'Nízka'"
+            [class.priority-medium]="task.priority === 'Stredná'"
+            [class.priority-high]="task.priority === 'Vysoká'"
+          >
+            {{ task.priority }}
+          </span>
+        </div>
+
+        <div class="detail-item">
+          <span class="detail-label">Termín dokončenia</span>
+          <strong>{{ task.dueDate }}</strong>
+        </div>
+
+        <div class="detail-item">
+          <span class="detail-label">Dátum vytvorenia</span>
+          <strong>{{ task.createdAt }}</strong>
+        </div>
+
+        <div class="detail-item">
+          <span class="detail-label">ID úlohy</span>
+          <strong>#{{ task.id }}</strong>
+        </div>
+
+      </div>
+
+      <div class="detail-divider"></div>
+
+      <div class="detail-actions">
+        <a routerLink="/tasks" class="cancel-button">
+          Späť na zoznam
+        </a>
+
+        <button
+          type="button"
+          class="delete-button"
+          (click)="deleteTask()"
+        >
+          Vymazať úlohu
+        </button>
+      </div>
+
+    </section>
+
+  }
+
+</div>
