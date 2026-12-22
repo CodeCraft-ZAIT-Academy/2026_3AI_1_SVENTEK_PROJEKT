@@ -11,16 +11,6 @@
       "createdAt": "2026-12-04"
     },
     {
-      "id": "2",
-      "title": "Učiť sa angličtinu",
-      "description": "Precvičiť si anglickú gramatiku.",
-      "category": "Osobné",
-      "status": "Čaká",
-      "priority": "Stredná",
-      "dueDate": "2026-12-10",
-      "createdAt": "2026-12-04"
-    },
-    {
       "id": "3",
       "title": "Odovzdať zadanie",
       "description": "Dokončiť školské zadanie.",
@@ -31,15 +21,64 @@
       "createdAt": "2026-12-01"
     },
     {
-      "title": "fewfwef",
-      "description": "wefweewfew",
+      "id": "5",
+      "title": "Doniest podpisane papiere",
+      "description": "musia byt vsetky podpisane",
+      "category": "Práca",
+      "status": "Prebieha",
+      "priority": "Vysoká",
+      "dueDate": "2027-01-06",
+      "createdAt": "2026-12-18"
+    },
+    {
+      "id": "6",
+      "title": "Kupit lososa",
+      "description": "Kupit hned ",
+      "category": "Osobné",
+      "status": "Prebieha",
+      "priority": "Vysoká",
+      "dueDate": "2026-12-24",
+      "createdAt": "2026-12-22"
+    },
+    {
+      "id": "7",
+      "title": "Dokoncit papiere",
+      "description": "- odoslat vsetky povinne veci na analyzu decembra",
+      "category": "Práca",
+      "status": "Prebieha",
+      "priority": "Stredná",
+      "dueDate": "2026-12-29",
+      "createdAt": "2026-12-22"
+    },
+    {
+      "title": "skuskaskuska2",
+      "description": "skuskaskuskasssssssssss",
       "category": "Škola",
       "status": "Čaká",
       "priority": "Stredná",
-      "dueDate": "2027-06-07",
-      "createdAt": "2026-12-18",
-      "id": "W8LP58E4844"
+      "dueDate": "2026-12-24",
+      "createdAt": "2026-12-22",
+      "id": "0SJOiNF"
+    },
+    {
+      "title": "fvbefbb",
+      "description": "čhtbbrtrbrtgb",
+      "category": "Škola",
+      "status": "Čaká",
+      "priority": "Stredná",
+      "dueDate": "2026-12-24",
+      "createdAt": "2026-12-22",
+      "id": "mDROduw"
+    },
+    {
+      "title": "novaulohanova",
+      "description": "novaulohanovanovaulohanova",
+      "category": "Škola",
+      "status": "Hotová",
+      "priority": "Nízka",
+      "dueDate": "2027-01-01",
+      "createdAt": "2026-12-22",
+      "id": "_4e--uj"
     }
-  ],
-  "$schema": "./node_modules/json-server/schema.json"
+  ]
 }

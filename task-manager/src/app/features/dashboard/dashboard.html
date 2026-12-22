@@ -1,14 +1,18 @@
+
 <div class="dashboard">
 
   <section class="stats-section">
+
     <div class="section-heading">
       <div>
         <h2>Prehľad úloh</h2>
       </div>
+
       <span class="stats-note">Všetko na jednom mieste</span>
     </div>
 
     <div class="stats">
+
       <div class="stat-card">
         <span class="stat-icon purple">▤</span>
         <span class="stat-label">Všetky úlohy</span>
@@ -36,22 +40,88 @@
         <strong>{{ inProgressTasks() }}</strong>
         <span class="stat-description">Na ktorých práve pracuješ</span>
       </div>
+
     </div>
   </section>
 
-  <section class="recent-section">
+  <section class="analytics-section">
+
     <div class="section-heading">
       <div>
-        <h2>Najnovšie úlohy</h2>
+        <h2>Analýza úloh</h2>
+        <p>Rozdelenie úloh podľa ich aktuálneho stavu</p>
       </div>
 
-      <a routerLink="/tasks" class="all-tasks-link">
-        Všetky úlohy →
-      </a>
+      <span class="analytics-label">R ANALYTICS</span>
     </div>
 
+    <div class="chart-card">
 
+      @if (analytics(); as data) {
 
+        <div class="chart-content">
+
+          <div class="chart-wrapper">
+            <canvas #statusChart></canvas>
+
+            <div class="chart-center">
+              <strong>{{ data.totalTasks }}</strong>
+              <span>Všetky úlohy</span>
+            </div>
+          </div>
+
+          <div class="chart-details">
+
+            <h3>Prehľad stavov</h3>
+
+            @for (item of data.distribution; track item.status) {
+
+              <div class="chart-stat">
+
+                <div class="chart-stat-info">
+                  <span
+                    class="chart-dot"
+                    [class.pending]="item.status === 'Čaká'"
+                    [class.progress]="item.status === 'Prebieha'"
+                    [class.completed]="item.status === 'Hotová'">
+                  </span>
+
+                  <span>{{ item.status }}</span>
+                </div>
+
+                <div class="chart-stat-value">
+                  <strong>{{ item.count }}</strong>
+                  <span>{{ item.percentage }} %</span>
+                </div>
+
+              </div>
+
+            }
+
+            <div class="completion-info">
+              <span>Celková úspešnosť dokončenia</span>
+              <strong>{{ data.completionRate }} %</strong>
+            </div>
+
+          </div>
+
+        </div>
+
+      } @else if (analyticsError()) {
+
+        <div class="chart-message">
+          {{ analyticsError() }}
+        </div>
+
+      } @else {
+
+        <div class="chart-message">
+          Načítavam analytické údaje...
+        </div>
+
+      }
+
+    </div>
 
   </section>
 

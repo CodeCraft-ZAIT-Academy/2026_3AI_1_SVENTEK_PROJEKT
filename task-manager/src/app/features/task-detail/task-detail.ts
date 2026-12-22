@@ -1,5 +1,5 @@
 
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 
 import { Task } from '../../core/services/task';
@@ -17,43 +17,48 @@ export class TaskDetail implements OnInit {
   private route = inject(ActivatedRoute);
   private router = inject(Router);
 
-  task: TaskModel | null = null;
-
-  loading = true;
-  errorMessage = '';
+  task = signal<TaskModel | null>(null);
+  loading = signal(true);
+  errorMessage = signal('');
 
   ngOnInit(): void {
     const id = Number(this.route.snapshot.paramMap.get('id'));
 
+    console.log('ID úlohy:', id);
+
     if (!Number.isInteger(id) || id <= 0) {
-      this.errorMessage = 'Neplatné ID úlohy.';
-      this.loading = false;
+      this.errorMessage.set('Neplatné ID úlohy.');
+      this.loading.set(false);
       return;
     }
 
     this.taskService.getTask(id).subscribe({
       next: (foundTask) => {
-        this.task = foundTask;
-        this.loading = false;
+        console.log('Načítaná úloha:', foundTask);
+
+        this.task.set(foundTask);
+        this.loading.set(false);
       },
-      error: () => {
-        this.errorMessage = 'Úlohu sa nepodarilo načítať.';
-        this.loading = false;
+      error: (error) => {
+        console.error('Chyba pri načítaní detailu:', error);
+
+        this.errorMessage.set('Úlohu sa nepodarilo načítať.');
+        this.loading.set(false);
       }
     });
   }
 
   deleteTask(): void {
-    if (!this.task) {
-      return;
-    }
+    const currentTask = this.task();
+
+    if (!currentTask) return;
 
     const confirmed = window.confirm(
-      `Naozaj chceš vymazať úlohu "${this.task.title}"?`
+      `Naozaj chceš vymazať úlohu "${currentTask.title}"?`
     );
 
     if (confirmed) {
-      this.taskService.deleteTask(this.task.id);
+      this.taskService.deleteTask(Number(currentTask.id));
       this.router.navigate(['/tasks']);
     }
   }
