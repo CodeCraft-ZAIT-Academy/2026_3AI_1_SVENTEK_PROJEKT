@@ -3,8 +3,6 @@ library(plumber)
 library(httr)
 library(jsonlite)
 
-#* Povolenie komunikácie s Angular aplikáciou
-#* @filter cors
 cors <- function(req, res) {
   
   res$setHeader(
@@ -30,10 +28,6 @@ cors <- function(req, res) {
   plumber::forward()
 }
 
-
-#* Analýza úloh v TaskManageri
-#* @get /analytics
-#* @serializer json
 function() {
   
   response <- GET("http://localhost:3000/tasks")
