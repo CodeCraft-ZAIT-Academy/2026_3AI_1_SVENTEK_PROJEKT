@@ -3,7 +3,10 @@ library(plumber)
 library(httr)
 library(jsonlite)
 
+<<<<<<< HEAD
 #* @filter cors
+=======
+>>>>>>> 42d9fbd49c0487f8218010cc42d036e96c1772e9
 cors <- function(req, res) {
   
   res$setHeader(
@@ -29,8 +32,11 @@ cors <- function(req, res) {
   plumber::forward()
 }
 
+<<<<<<< HEAD
 #* Analytika úloh
 #* @get /analytics
+=======
+>>>>>>> 42d9fbd49c0487f8218010cc42d036e96c1772e9
 function() {
   
   response <- GET("http://localhost:3000/tasks")
