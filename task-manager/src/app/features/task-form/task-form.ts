@@ -2,6 +2,7 @@
 import { Component, OnInit, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
+
 import { Task } from '../../core/services/task';
 
 import {
@@ -23,7 +24,7 @@ export class TaskForm implements OnInit {
   private router = inject(Router);
 
   editMode = false;
-  taskId: number | null = null;
+  taskId: string | null = null;
 
   loading = false;
   errorMessage = '';
@@ -61,7 +62,7 @@ export class TaskForm implements OnInit {
 
     if (id) {
       this.editMode = true;
-      this.taskId = Number(id);
+      this.taskId = id;
       this.loading = true;
 
       this.taskService.getTask(this.taskId).subscribe({
@@ -71,7 +72,8 @@ export class TaskForm implements OnInit {
           this.task = taskData;
           this.loading = false;
         },
-        error: () => {
+        error: (error) => {
+          console.error('Chyba pri načítaní úlohy:', error);
           this.errorMessage = 'Úlohu sa nepodarilo načítať.';
           this.loading = false;
         }
@@ -84,26 +86,26 @@ export class TaskForm implements OnInit {
   }
 
   onSubmit(): void {
-  this.errorMessage = '';
+    this.errorMessage = '';
 
-  if (this.editMode && this.taskId !== null) {
-    this.taskService.updateTask(this.taskId, this.task).subscribe({
-      next: () => {
-        this.router.navigate(['/tasks']);
-      },
-      error: () => {
-        this.errorMessage = 'Úlohu sa nepodarilo upraviť. Skús to znova.';
-      }
-    });
-  } else {
-    this.taskService.addTask(this.task).subscribe({
-      next: () => {
-        this.router.navigate(['/tasks']);
-      },
-      error: () => {
-        this.errorMessage = 'Úlohu sa nepodarilo uložiť. Skús to znova.';
-      }
-    });
+    if (this.editMode && this.taskId !== null) {
+      this.taskService.updateTask(this.taskId, this.task).subscribe({
+        next: () => {
+          this.router.navigate(['/tasks']);
+        },
+        error: () => {
+          this.errorMessage = 'Úlohu sa nepodarilo upraviť. Skús to znova.';
+        }
+      });
+    } else {
+      this.taskService.addTask(this.task).subscribe({
+        next: () => {
+          this.router.navigate(['/tasks']);
+        },
+        error: () => {
+          this.errorMessage = 'Úlohu sa nepodarilo uložiť. Skús to znova.';
+        }
+      });
     }
   }
 }

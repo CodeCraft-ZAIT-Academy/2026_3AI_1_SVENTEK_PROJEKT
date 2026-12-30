@@ -4,7 +4,7 @@ export type TaskStatus = 'Čaká' | 'Prebieha' | 'Hotová';
 export type TaskPriority = 'Nízka' | 'Stredná' | 'Vysoká';
 
 export interface Task {
-  id: number;
+  id: string;
   title: string;
   description: string;
   category: string;

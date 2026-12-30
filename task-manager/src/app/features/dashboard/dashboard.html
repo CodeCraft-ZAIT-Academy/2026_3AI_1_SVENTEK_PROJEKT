@@ -5,10 +5,12 @@
 
     <div class="section-heading">
       <div>
+        <span class="section-label">TASKMANAGER / DASHBOARD</span>
         <h2>Prehľad úloh</h2>
+        <p>Všetko dôležité o tvojich úlohách na jednom mieste.</p>
       </div>
 
-      <span class="stats-note">Všetko na jednom mieste</span>
+      <span class="stats-note">Tvoj pracovný priestor</span>
     </div>
 
     <div class="stats">
@@ -44,54 +46,97 @@
     </div>
   </section>
 
+
   <section class="analytics-section">
 
     <div class="section-heading">
       <div>
+        <span class="section-label">DATA / INSIGHTS</span>
         <h2>Analýza úloh</h2>
-        <p>Rozdelenie úloh podľa ich aktuálneho stavu</p>
+        <p>Vizuálny prehľad tvojho pracovného postupu.</p>
       </div>
 
-      <span class="analytics-label">R ANALYTICS</span>
+      <span class="analytics-label">
+        <span class="analytics-indicator"></span>
+        R ANALYTICS
+      </span>
     </div>
+
 
     <div class="chart-card">
 
       @if (analytics(); as data) {
 
+        <div class="chart-topline">
+          <div>
+            <span class="chart-eyebrow">ŠTATISTIKA</span>
+            <h3>Rozdelenie úloh</h3>
+          </div>
+
+          <span class="chart-period">Aktuálny stav</span>
+        </div>
+
         <div class="chart-content">
 
-          <div class="chart-wrapper">
-            <canvas #statusChart></canvas>
+          <div class="chart-visual">
 
-            <div class="chart-center">
-              <strong>{{ data.totalTasks }}</strong>
-              <span>Všetky úlohy</span>
+            <div class="chart-wrapper">
+              <canvas #statusChart></canvas>
+
+              <div class="chart-center">
+                <span class="chart-center-label">CELKOM</span>
+                <strong>{{ data.totalTasks }}</strong>
+                <span class="chart-center-bottom">úloh</span>
+              </div>
             </div>
+
+            <div class="chart-caption">
+              <span class="caption-dot"></span>
+              Aktuálne rozdelenie úloh
+            </div>
+
           </div>
+
 
           <div class="chart-details">
 
-            <h3>Prehľad stavov</h3>
+            <div class="details-heading">
+              <h3>Prehľad stavov</h3>
+              <span>{{ data.totalTasks }} spolu</span>
+            </div>
 
             @for (item of data.distribution; track item.status) {
 
               <div class="chart-stat">
 
-                <div class="chart-stat-info">
-                  <span
-                    class="chart-dot"
-                    [class.pending]="item.status === 'Čaká'"
-                    [class.progress]="item.status === 'Prebieha'"
-                    [class.completed]="item.status === 'Hotová'">
-                  </span>
+                <div class="chart-stat-top">
 
-                  <span>{{ item.status }}</span>
+                  <div class="chart-stat-info">
+                    <span
+                      class="chart-dot"
+                      [class.pending]="item.status === 'Čaká'"
+                      [class.progress]="item.status === 'Prebieha'"
+                      [class.completed]="item.status === 'Hotová'">
+                    </span>
+
+                    <span>{{ item.status }}</span>
+                  </div>
+
+                  <div class="chart-stat-value">
+                    <strong>{{ item.count }}</strong>
+                    <span>{{ item.percentage }} %</span>
+                  </div>
+
                 </div>
 
-                <div class="chart-stat-value">
-                  <strong>{{ item.count }}</strong>
-                  <span>{{ item.percentage }} %</span>
+                <div class="progress-track">
+                  <div
+                    class="progress-fill"
+                    [class.pending-fill]="item.status === 'Čaká'"
+                    [class.progress-fill-orange]="item.status === 'Prebieha'"
+                    [class.completed-fill]="item.status === 'Hotová'"
+                    [style.width.%]="item.percentage">
+                  </div>
                 </div>
 
               </div>
@@ -99,8 +144,14 @@
             }
 
             <div class="completion-info">
-              <span>Celková úspešnosť dokončenia</span>
-              <strong>{{ data.completionRate }} %</strong>
+              <div>
+                <span class="completion-label">Celková úspešnosť</span>
+                <strong>Dokončené úlohy</strong>
+              </div>
+
+              <strong class="completion-number">
+                {{ data.completionRate }} %
+              </strong>
             </div>
 
           </div>
@@ -110,7 +161,8 @@
       } @else if (analyticsError()) {
 
         <div class="chart-message">
-          {{ analyticsError() }}
+          <span>Analytické údaje sa nepodarilo načítať.</span>
+          <p>{{ analyticsError() }}</p>
         </div>
 
       } @else {

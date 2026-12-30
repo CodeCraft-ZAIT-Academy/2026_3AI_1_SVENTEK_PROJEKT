@@ -1,7 +1,7 @@
 
 import { Injectable, inject, signal, computed } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { map, tap } from 'rxjs';
+import { tap } from 'rxjs';
 
 import { Task as TaskModel } from '../../features/tasks/models/task';
 
@@ -25,14 +25,7 @@ export class Task {
   );
 
   loadTasks(): void {
-    this.http.get<TaskModel[]>(this.apiUrl).pipe(
-      map(tasks =>
-        tasks.map(task => ({
-          ...task,
-          id: Number(task.id)
-        }))
-      )
-    ).subscribe({
+    this.http.get<TaskModel[]>(this.apiUrl).subscribe({
       next: tasks => {
         this.tasksSignal.set(tasks);
 
@@ -49,21 +42,14 @@ export class Task {
     });
   }
 
-  getTask(id: number) {
-    return this.http.get<TaskModel>(`${this.apiUrl}/${id}`).pipe(
-      map(task => ({
-        ...task,
-        id: Number(task.id)
-      }))
+  getTask(id: string) {
+    return this.http.get<TaskModel>(
+      `${this.apiUrl}/${encodeURIComponent(id)}`
     );
   }
 
   addTask(task: Omit<TaskModel, 'id'>) {
     return this.http.post<TaskModel>(this.apiUrl, task).pipe(
-      map(savedTask => ({
-        ...savedTask,
-        id: Number(savedTask.id)
-      })),
       tap(savedTask => {
         this.tasksSignal.update(tasks => [
           ...tasks,
@@ -73,15 +59,14 @@ export class Task {
     );
   }
 
-  updateTask(id: number, updatedTask: Omit<TaskModel, 'id'>) {
-    return this.http.put<TaskModel>(`${this.apiUrl}/${id}`, {
-      ...updatedTask,
-      id
-    }).pipe(
-      map(savedTask => ({
-        ...savedTask,
-        id: Number(savedTask.id)
-      })),
+  updateTask(id: string, updatedTask: Omit<TaskModel, 'id'>) {
+    return this.http.put<TaskModel>(
+      `${this.apiUrl}/${encodeURIComponent(id)}`,
+      {
+        ...updatedTask,
+        id
+      }
+    ).pipe(
       tap(savedTask => {
         this.tasksSignal.update(tasks =>
           tasks.map(task =>
@@ -92,8 +77,10 @@ export class Task {
     );
   }
 
-  deleteTask(id: number): void {
-    this.http.delete(`${this.apiUrl}/${id}`).subscribe({
+  deleteTask(id: string): void {
+    this.http.delete(
+      `${this.apiUrl}/${encodeURIComponent(id)}`
+    ).subscribe({
       next: () => {
         this.tasksSignal.update(tasks =>
           tasks.filter(task => task.id !== id)

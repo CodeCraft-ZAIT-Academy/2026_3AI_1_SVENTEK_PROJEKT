@@ -3,7 +3,6 @@ import {
   Component,
   inject,
   OnInit,
-  AfterViewInit,
   OnDestroy,
   signal,
   ElementRef,
@@ -25,15 +24,23 @@ Chart.register(...registerables);
   templateUrl: './dashboard.html',
   styleUrl: './dashboard.css'
 })
-export class Dashboard implements OnInit, AfterViewInit, OnDestroy {
+export class Dashboard implements OnInit, OnDestroy {
 
   private taskService = inject(Task);
   private analyticsService = inject(Analytics);
 
-  @ViewChild('statusChart')
-  chartCanvas!: ElementRef<HTMLCanvasElement>;
-
   private chart: Chart<'doughnut'> | null = null;
+
+  @ViewChild('statusChart')
+  set statusChart(ref: ElementRef<HTMLCanvasElement> | undefined) {
+    if (!ref) return;
+
+    const data = this.analytics();
+
+    if (data) {
+      this.createChart(ref.nativeElement, data);
+    }
+  }
 
   tasks = this.taskService.tasks;
   totalTasks = this.taskService.totalTasks;
@@ -50,14 +57,10 @@ export class Dashboard implements OnInit, AfterViewInit, OnDestroy {
 
   ngOnInit(): void {
     this.taskService.loadTasks();
-  }
 
-  ngAfterViewInit(): void {
     this.analyticsService.getAnalytics().subscribe({
       next: data => {
         this.analytics.set(data);
-        this.createChart(data);
-
         console.log('R API – analytické údaje:', data);
       },
       error: error => {
@@ -69,15 +72,16 @@ export class Dashboard implements OnInit, AfterViewInit, OnDestroy {
     });
   }
 
-  private createChart(data: AnalyticsData): void {
+  private createChart(
+    canvas: HTMLCanvasElement,
+    data: AnalyticsData
+  ): void {
 
-    if (this.chart) {
-      this.chart.destroy();
-    }
+    this.chart?.destroy();
 
     const distribution = data.distribution;
 
-    this.chart = new Chart(this.chartCanvas.nativeElement, {
+    this.chart = new Chart(canvas, {
       type: 'doughnut',
 
       data: {
@@ -93,8 +97,9 @@ export class Dashboard implements OnInit, AfterViewInit, OnDestroy {
           ],
 
           borderWidth: 0,
-          hoverOffset: 10,
-          spacing: 5
+          borderRadius: 8,
+          spacing: 5,
+          hoverOffset: 9
         }]
       },
 
@@ -102,7 +107,14 @@ export class Dashboard implements OnInit, AfterViewInit, OnDestroy {
         responsive: true,
         maintainAspectRatio: false,
 
-        cutout: '72%',
+        cutout: '76%',
+        rotation: -90,
+
+        animation: {
+          animateRotate: true,
+          animateScale: true,
+          duration: 1000
+        },
 
         plugins: {
           legend: {
@@ -110,12 +122,17 @@ export class Dashboard implements OnInit, AfterViewInit, OnDestroy {
           },
 
           tooltip: {
+            backgroundColor: '#625A72',
+            titleColor: '#FFFFFF',
+            bodyColor: '#FFFFFF',
+            padding: 12,
+            cornerRadius: 10,
+
             callbacks: {
               label: context => {
-                const index = context.dataIndex;
-                const item = distribution[index];
+                const item = distribution[context.dataIndex];
 
-                return `${item.status}: ${item.count} (${item.percentage} %)`;
+                return ` ${item.status}: ${item.count} (${item.percentage} %)`;
               }
             }
           }

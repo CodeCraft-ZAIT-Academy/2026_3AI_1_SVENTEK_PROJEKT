@@ -79,6 +79,26 @@
       "dueDate": "2027-01-01",
       "createdAt": "2026-12-22",
       "id": "_4e--uj"
+    },
+    {
+      "title": "ufinvcvhcievbier",
+      "description": "vrejnrojerv njre",
+      "category": "Iné",
+      "status": "Prebieha",
+      "priority": "Vysoká",
+      "dueDate": "2026-12-26",
+      "createdAt": "2026-12-22",
+      "id": "1mkoSOw"
+    },
+    {
+      "title": "Skuska2",
+      "description": "SkusamSkusam",
+      "category": "Iné",
+      "status": "Hotová",
+      "priority": "Vysoká",
+      "dueDate": "2027-01-03",
+      "createdAt": "2026-12-30",
+      "id": "OKEDXxe"
     }
   ]
 }

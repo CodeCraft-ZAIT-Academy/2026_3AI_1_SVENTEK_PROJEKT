@@ -22,11 +22,11 @@ export class TaskDetail implements OnInit {
   errorMessage = signal('');
 
   ngOnInit(): void {
-    const id = Number(this.route.snapshot.paramMap.get('id'));
+    const id = this.route.snapshot.paramMap.get('id');
 
     console.log('ID úlohy:', id);
 
-    if (!Number.isInteger(id) || id <= 0) {
+    if (!id) {
       this.errorMessage.set('Neplatné ID úlohy.');
       this.loading.set(false);
       return;
@@ -58,7 +58,7 @@ export class TaskDetail implements OnInit {
     );
 
     if (confirmed) {
-      this.taskService.deleteTask(Number(currentTask.id));
+      this.taskService.deleteTask(currentTask.id);
       this.router.navigate(['/tasks']);
     }
   }
